@@ -11,13 +11,27 @@ import Summary from "./Summary";
 import WatchList from "./WatchList";
 import { GeneralContextProvider } from "./GeneralContext";
 
-const Dashboard = () => {
+const Dashboard = ({ mobileWatchlist, onShowDashboard }) => {
   return (
-    <div className="dashboard-container">
+    <div className={`dashboard-container${mobileWatchlist ? " mobile-watchlist-active" : ""}`}>
       
     <GeneralContextProvider>
         <WatchList />
       </GeneralContextProvider>
+
+      {mobileWatchlist && (
+        <div className="mobile-watchlist-page">
+          <div className="mobile-watchlist-page__heading">
+            <h2>Watchlist</h2>
+            <button type="button" onClick={onShowDashboard}>
+              Back to dashboard
+            </button>
+          </div>
+          <GeneralContextProvider>
+            <WatchList />
+          </GeneralContextProvider>
+        </div>
+      )}
       
       <div className="content">
         <Routes>

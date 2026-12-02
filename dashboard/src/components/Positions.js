@@ -18,7 +18,7 @@ const Positions = () => {
   }, []);
 
   return (
-    <>
+    <section className="positions-page">
       <h3 className="title">Positions ({positions.length})</h3>
 
       <div className="order-table">
@@ -56,7 +56,7 @@ const Positions = () => {
           </tbody>
         </table>
       </div>
-    </>
+    </section>
   );
 };
 

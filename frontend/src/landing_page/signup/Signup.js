@@ -51,7 +51,7 @@ const Signup = () => {
         handleError(message);
       }
     } catch (error) {
-      console.log(error);
+      console.error("Signup request failed:", error);
       handleError("Something went wrong. Please try again.");
     }
     setInputValue({

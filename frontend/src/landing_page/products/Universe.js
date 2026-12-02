@@ -2,7 +2,7 @@ import React from "react";
 
 function Universe() {
   return (
-    <div className="container mt-5">
+    <section className="container product-universe">
       <div className="row text-center mt-5">
         <div className=" mt-5">
           <h3>The Zerodha Universe</h3>
@@ -12,7 +12,7 @@ function Universe() {
           </p>
         </div>
 
-        <div className="col-4  mt-5 p-5 text-muted">
+        <div className="col-4 product-universe__column mt-5 p-5 text-muted">
           <img
             src="media/images/zerodhaFundhouse.png"
             alt=""
@@ -35,7 +35,7 @@ function Universe() {
           </p>
         </div>
 
-        <div className="col-4 mt-5 p-5  text-muted">
+        <div className="col-4 product-universe__column mt-5 p-5 text-muted">
           <img
             src="media/images/streakLogo.png"
             alt=""
@@ -56,7 +56,7 @@ function Universe() {
           </p>
         </div>
 
-        <div className="col-4 mt-5 p-5  text-muted">
+        <div className="col-4 product-universe__column mt-5 p-5 text-muted">
           <img
             src="media/images/tijori.svg"
             alt=""
@@ -78,14 +78,14 @@ function Universe() {
         </div>
 
  <button
-          className="p-2 btn btn-primary fs-5 mb-5"
-          style={{ width: "20%", margin: "0 auto" }}
+   className="p-2 btn btn-primary fs-5 mb-5 account-cta"
+          style={{ margin: "0 auto" }}
         >
           Sign up Now
         </button>
 
       </div>
-    </div>
+      </section>
   );
 }
 

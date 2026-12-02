@@ -76,7 +76,6 @@ const WatchList = () => {
       <div className="search-container">
         <input
           type="text"
-          KeyboardArrowDown
           name="search"
           id="search"
           placeholder="Search eg:infy, bse, nifty fut weekly, gold mcx"

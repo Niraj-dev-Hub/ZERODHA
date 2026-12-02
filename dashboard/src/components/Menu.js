@@ -1,106 +1,67 @@
 
-import React, {useState} from "react";
-import {Link} from 'react-router-dom';
+import React, { useState } from "react";
+import { Link, useLocation } from "react-router-dom";
+import {
+  AppsOutlined,
+  AssessmentOutlined,
+  DashboardOutlined,
+  Inventory2Outlined,
+  PaymentsOutlined,
+  ShowChartOutlined,
+} from "@mui/icons-material";
 
-
+const navigationItems = [
+  { label: "Dashboard", path: "/", Icon: DashboardOutlined },
+  { label: "Orders", path: "/orders", Icon: AssessmentOutlined },
+  { label: "Holdings", path: "/holdings", Icon: Inventory2Outlined },
+  { label: "Positions", path: "/positions", Icon: ShowChartOutlined },
+  { label: "Funds", path: "/funds", Icon: PaymentsOutlined },
+  { label: "Apps", path: "/apps", Icon: AppsOutlined },
+];
 
 const Menu = ({ username }) => {
- const [selectedMenu, setSelectedMenu] =useState(0);
+  const { pathname } = useLocation();
+  const [menuOpen, setMenuOpen] = useState(false);
 
- const handleMenuClick = (index) =>{
-  setSelectedMenu (index);
- };
+  const handleLogout = () => {
+    localStorage.removeItem("zerodha_token");
+    document.cookie = "token=; Max-Age=0; path=/";
+    window.location.href = "https://zerodha-frontd.vercel.app/login";
+  };
 
- const handleLogout = () => {
-  localStorage.removeItem("zerodha_token");
-  document.cookie = "token=; Max-Age=0; path=/";
-  window.location.href = "https://zerodha-frontd.vercel.app/login";
- };
-
- const menuClass = "menu";
- const activeMenuClass = "menu selected";
+  const menuClass = (path) => `menu${pathname === path ? " selected" : ""}`;
 
   return (
     <div className="menu-container">
       <img src="logo.png" alt="Zerodha logo" style={{ width: "50px" }} />
-      <div className="menus">
+      <button
+        type="button"
+        className="dashboard-menu-toggle"
+        aria-controls="dashboard-navigation"
+        aria-expanded={menuOpen}
+        aria-label={menuOpen ? "Close dashboard navigation" : "Open dashboard navigation"}
+        onClick={() => setMenuOpen((open) => !open)}
+      >
+        <span />
+        <span />
+        <span />
+      </button>
+      <div className={`menus${menuOpen ? " menus-open" : ""}`} id="dashboard-navigation">
         <ul>
-          <li>
-            <Link 
-            style={{textDecoration:"none"}} 
-            to= "/" 
-            onClick={()=> handleMenuClick(0)}
-            >
-            <p 
-            className={selectedMenu === 0 ? activeMenuClass:menuClass}
-            >
-              Dashboard</p>
-            </Link>
-          </li>
-          <li>
-            <Link 
-            style={{textDecoration:"none"}} 
-            to= "/orders" 
-            onClick={()=> handleMenuClick(1)}
-            >
-            <p 
-            className={selectedMenu === 1 ? activeMenuClass:menuClass}
-            >
-              Orders</p>
-            </Link>
-          </li>
-          <li>
-            <Link 
-            style={{textDecoration:"none"}} 
-            to= "/holdings" 
-            onClick={()=> handleMenuClick(2)}
-            >
-            <p 
-            className={selectedMenu === 2 ? activeMenuClass:menuClass}
-            >
-              Holdings</p>
-            </Link>
-            
-          </li>
-          <li>
-            <Link 
-            style={{textDecoration:"none"}} 
-            to= "/positions" 
-            onClick={()=> handleMenuClick(3)}
-            >
-            <p 
-            className={selectedMenu === 3 ? activeMenuClass:menuClass}
-            >
-             Positions</p>
-            </Link>
-            
-          </li>
-          <li>
-            <Link 
-            style={{textDecoration:"none"}} 
-            to= "/funds" 
-            onClick={()=> handleMenuClick(4)}
-            >
-            <p 
-            className={selectedMenu === 4 ? activeMenuClass:menuClass}
-            >
-           Funds</p>
-            </Link>
-           
-          </li>
-          <li>
-            <Link 
-            style={{textDecoration:"none"}} 
-            to= "/apps" 
-            onClick={()=> handleMenuClick(5)}
-            >
-            <p 
-            className={selectedMenu === 5 ? activeMenuClass:menuClass}
-            >
-            Apps</p>
-            </Link>
-           
-          </li>
+          {navigationItems.map(({ label, path, Icon }) => (
+            <li key={path}>
+              <Link
+                to={path}
+                onClick={() => setMenuOpen(false)}
+                aria-current={pathname === path ? "page" : undefined}
+              >
+                <span className={menuClass(path)}>
+                  <Icon className="menu-icon" aria-hidden="true" />
+                  <span>{label}</span>
+                </span>
+              </Link>
+            </li>
+          ))}
         </ul>
         <hr />
         <div className="profile" >

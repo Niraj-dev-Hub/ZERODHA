@@ -4,6 +4,9 @@ import axios from "axios";
 const Funds = () => {
   const [holdings, setHoldings] = useState([]);
   const [positions, setPositions] = useState([]);
+  const [fundAction, setFundAction] = useState("");
+  const [amount, setAmount] = useState("");
+  const [actionMessage, setActionMessage] = useState("");
 
   useEffect(() => {
     const fetchAccountData = async () => {
@@ -37,25 +40,53 @@ const Funds = () => {
     0
   );
 
+  const closeFundDialog = () => {
+    setFundAction("");
+    setAmount("");
+    setActionMessage("");
+  };
+
+  const handleFundSubmit = (event) => {
+    event.preventDefault();
+    if (!amount || Number(amount) <= 0) {
+      setActionMessage("Enter an amount greater than zero.");
+      return;
+    }
+
+    setActionMessage(
+      `Demo only: ₹${Number(amount).toFixed(2)} was not ${
+        fundAction === "Add" ? "added" : "withdrawn"
+      }. No funds were moved.`
+    );
+  };
+
   return (
-    <>
+    <section className="funds-page">
       <div className="funds">
         <p>Instant, zero-cost fund transfers with UPI</p>
-        <button type="button" className="btn btn-green">
+        <button
+          type="button"
+          className="btn btn-green"
+          onClick={() => setFundAction("Add")}
+        >
           Add funds
         </button>
-        <button type="button" className="btn btn-blue">
+        <button
+          type="button"
+          className="btn btn-blue"
+          onClick={() => setFundAction("Withdraw")}
+        >
           Withdraw
         </button>
       </div>
 
-      <div className="row">
-        <div className="col">
+      <div className="funds-layout">
+        <div className="funds-panel">
           <span>
             <p>Equity</p>
           </span>
 
-          <div className="table">
+          <div className="funds-table">
             <div className="data">
               <p>Available margin</p>
               <p className="imp colored">₹{(totalValue * 0.12).toFixed(2)}</p>
@@ -96,7 +127,7 @@ const Funds = () => {
           </div>
         </div>
 
-        <div className="col">
+        <div className="funds-panel funds-panel--commodity">
           <div className="commodity">
             <p>You don't have a commodity account</p>
             <button type="button" className="btn btn-blue">
@@ -105,7 +136,67 @@ const Funds = () => {
           </div>
         </div>
       </div>
-    </>
+
+      {fundAction && (
+        <div className="fund-dialog-backdrop" onClick={closeFundDialog}>
+          <section
+            className="fund-dialog"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="fund-dialog-title"
+            onClick={(event) => event.stopPropagation()}
+          >
+            <button
+              type="button"
+              className="fund-dialog__close"
+              aria-label="Close dialog"
+              onClick={closeFundDialog}
+            >
+              ×
+            </button>
+            <h2 id="fund-dialog-title">{fundAction} funds</h2>
+            <p>
+              Frontend demo only. This form does not connect to a payment
+              service or move money.
+            </p>
+            <form onSubmit={handleFundSubmit}>
+              <label htmlFor="fund-amount">Amount (₹)</label>
+              <input
+                autoFocus
+                id="fund-amount"
+                min="0.01"
+                onChange={(event) => {
+                  setAmount(event.target.value);
+                  setActionMessage("");
+                }}
+                placeholder="Enter amount"
+                required
+                step="0.01"
+                type="number"
+                value={amount}
+              />
+              {actionMessage && (
+                <p className="fund-dialog__message" role="status">
+                  {actionMessage}
+                </p>
+              )}
+              <div className="fund-dialog__actions">
+                <button className="btn btn-blue" type="submit">
+                  Continue demo
+                </button>
+                <button
+                  className="fund-dialog__cancel"
+                  onClick={closeFundDialog}
+                  type="button"
+                >
+                  Cancel
+                </button>
+              </div>
+            </form>
+          </section>
+        </div>
+      )}
+    </section>
   );
 };
 

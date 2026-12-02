@@ -35,7 +35,6 @@ const Login = () => {
           ...inputValue,
         }
       );
-      console.log(data);
       const { success, message } = data;
       if (success) {
         if (data.token) {
@@ -49,7 +48,7 @@ const Login = () => {
         handleError(message);
       }
     } catch (error) {
-      console.log(error);
+      console.error("Login request failed:", error);
       handleError("Unable to connect to the server. Please try again.");
     }
     setInputValue({

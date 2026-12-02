@@ -2,10 +2,12 @@ import React, { useEffect, useState } from "react";
 import axios from "axios";
 
 import Dashboard from "./Dashboard";
+import MobileBottomNav from "./MobileBottomNav";
 import TopBar from "./TopBar";
 
 const Home = () => {
   const [username, setUsername] = useState("");
+  const [mobileWatchlist, setMobileWatchlist] = useState(false);
 
   useEffect(() => {
     const verifyUser = async () => {
@@ -55,7 +57,15 @@ const Home = () => {
   return (
     <>
       <TopBar username={username} />
-      <Dashboard />
+      <Dashboard
+        mobileWatchlist={mobileWatchlist}
+        onShowDashboard={() => setMobileWatchlist(false)}
+      />
+      <MobileBottomNav
+        watchlistActive={mobileWatchlist}
+        onWatchlistClick={() => setMobileWatchlist(true)}
+        onNavigate={() => setMobileWatchlist(false)}
+      />
     </>
   );
 };

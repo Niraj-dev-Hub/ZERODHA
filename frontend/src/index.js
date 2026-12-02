@@ -18,7 +18,12 @@ import { CookiesProvider } from 'react-cookie';
 const root = ReactDOM.createRoot(document.getElementById('root'));
 root.render(
    <CookiesProvider> 
-  <BrowserRouter>
+  <BrowserRouter
+    future={{
+      v7_startTransition: true,
+      v7_relativeSplatPath: true,
+    }}
+  >
    <Navbar/>
      <Routes>
          <Route path="/" element={<HomePage/> }/>
@@ -34,4 +39,3 @@ root.render(
   </BrowserRouter>
    </CookiesProvider>
 );
-
